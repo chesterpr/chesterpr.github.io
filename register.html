@@ -12,7 +12,7 @@ document.getElementById('go').onclick=async()=>{
   const secret=document.getElementById('secret').value.trim();
   out.textContent='Pidiendo token de socio a Tesla...';
   try{
-    const body=new URLSearchParams({grant_type:'client_credentials',client_id:'dec85036-61ff-43de-a2e6-75bdc2412e14',client_secret:secret,audience:'https://fleet-api.prd.na.vn.cloud.tesla.com',scope:'openid energy_device_data'});
+    const body=new URLSearchParams({grant_type:'client_credentials',client_id:'dec85036-61ff-43de-a2e6-75bdc2412e14',client_secret:secret,audience:'https://fleet-api.prd.na.vn.cloud.tesla.com',scope:'openid'});
     const r=await fetch('https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
     const t=await r.json();
     if(!r.ok||!t.access_token){out.textContent='Error token '+r.status+': '+JSON.stringify(t);return;}

@@ -13,7 +13,7 @@ const out=document.getElementById('out');
 document.getElementById('go').onclick=async()=>{
   const secret=document.getElementById('secret').value.trim();
   out.textContent='Largo pegado: '+secret.length+' caracteres. Probando...';
-  const scopes=['openid','openid energy_device_data',''];
+  const scopes=['openid energy_device_data'];
   for(const scope of scopes){
     try{
       const body=new URLSearchParams({grant_type:'client_credentials',client_id:'dec85036-61ff-43de-a2e6-75bdc2412e14',client_secret:secret,audience:'https://fleet-api.prd.na.vn.cloud.tesla.com'});

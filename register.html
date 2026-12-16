@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Registrar Tesla Fleet</title></head>
+<body style="font-family:sans-serif;max-width:480px;margin:40px auto;padding:0 16px">
+<h2>Registrar cuenta de socio Tesla</h2>
+<p>Pega el secreto de cliente de tu aplicación. Solo se envía a Tesla desde tu navegador.</p>
+<input id="secret" type="password" placeholder="Client Secret" style="width:100%;padding:12px;font-size:16px">
+<button id="go" style="width:100%;padding:14px;font-size:16px;margin-top:12px">Registrar</button>
+<pre id="out" style="white-space:pre-wrap"></pre>
+<script>
+const out=document.getElementById('out');
+document.getElementById('go').onclick=async()=>{
+  const secret=document.getElementById('secret').value.trim();
+  out.textContent='Pidiendo token de socio a Tesla...';
+  try{
+    const body=new URLSearchParams({grant_type:'client_credentials',client_id:'dec85036-61ff-43de-a2e6-75bdc2412e14',client_secret:secret,audience:'https://fleet-api.prd.na.vn.cloud.tesla.com',scope:'openid energy_device_data'});
+    const r=await fetch('https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+    const t=await r.json();
+    if(!r.ok||!t.access_token){out.textContent='Error token '+r.status+': '+JSON.stringify(t);return;}
+    out.textContent='Token recibido. Registrando dominio...';
+    const r2=await fetch('https://fleet-api.prd.na.vn.cloud.tesla.com/api/1/partner_accounts',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t.access_token},body:JSON.stringify({domain:'chesterpr.github.io'})});
+    const t2=await r2.text();
+    out.textContent='Registro '+r2.status+': '+t2;
+  }catch(e){out.textContent='Error: '+e.message;}
+};
+</script></body></html>

@@ -6,6 +6,8 @@
 <input id="secret" type="password" placeholder="Client Secret" style="width:100%;padding:12px;font-size:16px">
 <button id="go" style="width:100%;padding:14px;font-size:16px;margin-top:12px">Registrar</button>
 <pre id="out" style="white-space:pre-wrap"></pre>
+<textarea id="token" rows="4" style="width:100%;display:none"></textarea>
+<button id="copy" style="width:100%;padding:14px;font-size:16px;margin-top:8px;display:none">Copiar token</button>
 <script>
 const out=document.getElementById('out');
 document.getElementById('go').onclick=async()=>{
@@ -18,8 +20,8 @@ document.getElementById('go').onclick=async()=>{
       if(scope) body.set('scope',scope);
       const r=await fetch('https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
       const t=await r.json();
-      out.textContent+='\nScope "'+(scope||'ninguno')+'": '+r.status+' '+JSON.stringify(t).slice(0,200);
-      if(r.ok&&t.access_token){
+      out.textContent+='\nScope "'+(scope||'ninguno')+'": '+r.status;
+      if(r.ok&&t.access_token){const ta=document.getElementById('token');ta.value=t.access_token;ta.style.display='block';const cb=document.getElementById('copy');cb.style.display='block';cb.onclick=()=>{ta.select();document.execCommand('copy');cb.textContent='Token copiado';};
         try{
           const r2=await fetch('https://fleet-api.prd.na.vn.cloud.tesla.com/api/1/partner_accounts',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t.access_token},body:JSON.stringify({domain:'chesterpr.github.io'})});
           out.textContent+='\nRegistro '+r2.status+': '+(await r2.text()).slice(0,300);
